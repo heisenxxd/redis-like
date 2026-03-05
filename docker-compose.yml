@@ -1,0 +1,11 @@
+services:
+  redis-like:
+    build:
+      context: .
+      dockerfile: dockerfile
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./data:/app/data
+    command: ["./server", "--aof", "--aof-file", "/app/data/data.aof"]
+    restart: unless-stopped
